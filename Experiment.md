@@ -6,6 +6,18 @@
 class Experiment()
 ```
 
+### Experiment.before\_main
+
+```python
+def before_main() -> Callable[[Callable[..., None]], Callable[..., None]]
+```
+
+Register a hook function to be invoked before the main function.
+The function will receive the same input as the main function and
+have the final chance to modify experiment meta data. For example,
+this function can be utilized to modify experiment name according to
+command line args.
+
 ### Experiment.birth
 
 ```python
